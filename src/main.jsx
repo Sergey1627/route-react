@@ -94,7 +94,22 @@ function App() {
         <Route path="*" element={<><h1>Страница не найдена</h1><Link to="/catalog" className="btn cta">В каталог</Link></>}/>
       </Routes>}
     </main>
-    <footer className="py-4"><div className="container d-flex flex-wrap gap-3 justify-content-between"><Brand className="footer-brand brand"/><Link to="/contacts">Контакты</Link></div></footer>
+    <footer className="site-footer py-4">
+      <div className="container site-footer__layout">
+        <div className="site-footer__identity">
+          <Brand className="footer-brand brand"/>
+          <div className="site-footer__credits"><p>Еремеев Сергей Андреевич</p><p className="muted">© Все права защищены</p></div>
+        </div>
+        <nav aria-label="Навигация в подвале">
+          <ul className="site-footer__links">
+            <li><Link to="/catalog">Каталог</Link></li>
+            <li><Link to="/about">О прокате</Link></li>
+            <li><Link to="/contacts">Контакты</Link></li>
+            <li><Link to="/cart">Корзина</Link></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
     {top&&<button className="btn cta backtop" aria-label="Наверх" onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>↑</button>}
     {preview&&<Dialog title={preview.title} close={()=>setPreview(null)}><img src={'images/'+preview.image+'.jpg'} className="product-photo" alt=""/><p className="mt-3">{preview.description}</p><p>{money(preview.price)} / сутки</p><Link className="btn cta me-2" to={'/product/'+preview.id} onClick={()=>setPreview(null)}>Подробнее</Link></Dialog>}
   </>;
