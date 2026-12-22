@@ -45,7 +45,10 @@ function App() {
       .catch(error=>{if(error.name!=='AbortError'){setFailure(true);setLoading(false);}});
     return ()=>controller.abort();
   },[]);
-  useEffect(()=>{document.documentElement.dataset.bsTheme=theme;},[theme]);
+  useEffect(()=>{
+    document.documentElement.dataset.bsTheme=theme==='light'?'light':'dark';
+    document.documentElement.dataset.routeTheme=theme;
+  },[theme]);
   useEffect(()=>{
     const onScroll=()=>setTop(window.scrollY>450);
     window.addEventListener('scroll',onScroll,{passive:true});
@@ -96,6 +99,7 @@ function App() {
     </main>
     <footer className="site-footer py-4">
       <div className="container site-footer__layout">
+        <button type="button" className="btn ghost site-footer__olive" aria-pressed={theme==='olive'} onClick={()=>setTheme('olive')}>Болотный</button>
         <div className="site-footer__identity">
           <Brand className="footer-brand brand"/>
           <div className="site-footer__credits"><p>Еремеев Сергей Андреевич</p><p className="muted">© Все права защищены</p></div>
@@ -104,10 +108,11 @@ function App() {
           <ul className="site-footer__links">
             <li><Link to="/catalog">Каталог</Link></li>
             <li><Link to="/about">О прокате</Link></li>
-            <li><Link to="/contacts">Контакты</Link></li>
             <li><Link to="/cart">Корзина</Link></li>
           </ul>
+          <ThemePicker theme={theme} onChange={setTheme}/>
         </nav>
+        <div className="site-footer__direct"><a href="tel:+79851125131">+7 (985) 112-51-31</a><a href="tel:+74951125143">+7 (495) 112-51-43</a><a href="mailto:eremeev.serhio@gmail.com">eremeev.serhio@gmail.com</a></div>
       </div>
     </footer>
     {top&&<button className="btn cta backtop" aria-label="Наверх" onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>↑</button>}
