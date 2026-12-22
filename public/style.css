@@ -51,3 +51,20 @@ dialog::backdrop{background:#07150cb8}
 @media(max-width:767px){.filters__row{grid-template-columns:1fr 1fr}.step-grid{grid-template-columns:1fr}.hero{min-height:520px}.navbar-brand{font-size:1rem}}
 @media(max-width:390px){.stat-grid{grid-template-columns:1fr}.filters{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink)}
+.brand__mark{width:2.4rem;height:2.4rem;border-radius:.7rem;margin:0}
+.footer-brand{font-weight:700}
+.header .navbar{gap:.55rem}
+.theme-picker{display:inline-flex;gap:.18rem;padding:.2rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);margin-left:auto}
+.theme-picker button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.8rem;padding:.35rem .6rem;border-radius:.75rem}
+.theme-picker button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.header .navbar-collapse{flex-grow:0}
+.header .nav-link[aria-current=page]{font-weight:800}
+.contact-map{display:block;width:100%;height:clamp(270px,55vw,410px);border:1px solid var(--line);border-radius:1rem;background:var(--panel)}
+@media(max-width:470px){
+ .brand__mark{width:1.95rem;height:1.95rem}
+ .header .navbar-brand{font-size:.92rem;margin-right:auto}
+ .theme-picker{order:3;margin:0}
+ .header .navbar-collapse{order:4}
+}

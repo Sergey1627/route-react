@@ -12,6 +12,15 @@ function useStored(key,fallback) {
 }
 const navigation = [['/','Главная'],['/catalog','Каталог'],['/about','О прокате'],['/contacts','Контакты'],['/cart','Корзина']];
 const names = Object.fromEntries([...navigation,['/order','Бронирование'],['/reviews','Отзывы']]);
+function Brand({className}) {
+  return <Link to="/" className={className}><img className="brand__mark" src="./brand.svg" alt="" width="40" height="40"/>Точка маршрута</Link>;
+}
+function ThemePicker({theme,onChange}) {
+  return <div className="theme-picker" role="group" aria-label="Оформление сайта">
+    <button type="button" aria-pressed={theme==='light'} onClick={()=>onChange('light')}>Светлая</button>
+    <button type="button" aria-pressed={theme==='dark'} onClick={()=>onChange('dark')}>Тёмная</button>
+  </div>;
+}
 function App() {
   const location = useLocation();
   const [products,setProducts] = useState([]);
@@ -78,14 +87,14 @@ function App() {
   };
   return <>
     <a className="visually-hidden-focusable" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main').focus();}}>К содержимому</a>
-    <header className="header sticky-top"><nav className="navbar navbar-expand-lg container" aria-label="Основное меню"><Link to="/" className="navbar-brand brand"><span className="brand__mark" aria-hidden="true">↗</span>Точка маршрута</Link><button type="button" className="navbar-toggler" aria-label="Меню" aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}><span className="navbar-toggler-icon"/></button><div id="links" className={'navbar-collapse justify-content-end collapse '+(menu?'show':'')}><div className="navbar-nav">{navigation.map(([to,label])=><NavLink key={to} className="nav-link" to={to} end>{label}</NavLink>)}<button className="btn ghost ms-lg-2" onClick={()=>setTheme(theme==='light'?'dark':'light')}>Тема</button></div></div></nav></header>
+    <header className="header sticky-top"><nav className="navbar navbar-expand-lg container" aria-label="Основное меню"><Brand className="navbar-brand brand"/><ThemePicker theme={theme} onChange={setTheme}/><button type="button" className="navbar-toggler" aria-label="Меню" aria-expanded={menu} aria-controls="links" onClick={()=>setMenu(!menu)}><span className="navbar-toggler-icon"/></button><div id="links" className={'navbar-collapse justify-content-end collapse '+(menu?'show':'')}><div className="navbar-nav">{navigation.map(([to,label])=><NavLink key={to} className="nav-link" to={to} end>{label}</NavLink>)}</div></div></nav></header>
     <main id="main" tabIndex={-1} className="container py-4">{location.pathname!=='/'&&<nav aria-label="Хлебные крошки"><ol className="breadcrumb"><li className="breadcrumb-item"><Link to="/">Главная</Link></li><li className="breadcrumb-item active" aria-current="page">{title}</li></ol></nav>}
       {loading?<p role="status">Загружаем каталог…</p>:failure?<p className="alert alert-danger" role="alert">Каталог не загрузился. Обновите страницу, чтобы повторить запрос.</p>:<Routes>
         <Route path="/" element={<Home shop={shop}/>}/><Route path="/catalog" element={<Catalog shop={shop}/>}/><Route path="/product/:id" element={<ProductPage shop={shop}/>}/><Route path="/cart" element={<Cart shop={shop}/>}/><Route path="/order" element={<Order shop={shop}/>}/><Route path="/about" element={<About/>}/><Route path="/contacts" element={<Contacts/>}/><Route path="/reviews" element={<Reviews shop={shop}/>}/>
         <Route path="*" element={<><h1>Страница не найдена</h1><Link to="/catalog" className="btn cta">В каталог</Link></>}/>
       </Routes>}
     </main>
-    <footer className="py-4"><div className="container d-flex flex-wrap gap-3 justify-content-between"><span>Точка маршрута · Учебный проект</span><span>Еремеев Сергей Андреевич · ЭФБО-14-25</span><Link to="/contacts">Контакты</Link></div></footer>
+    <footer className="py-4"><div className="container d-flex flex-wrap gap-3 justify-content-between"><Brand className="footer-brand brand"/><Link to="/contacts">Контакты</Link></div></footer>
     {top&&<button className="btn cta backtop" aria-label="Наверх" onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>↑</button>}
     {preview&&<Dialog title={preview.title} close={()=>setPreview(null)}><img src={'images/'+preview.image+'.jpg'} className="product-photo" alt=""/><p className="mt-3">{preview.description}</p><p>{money(preview.price)} / сутки</p><Link className="btn cta me-2" to={'/product/'+preview.id} onClick={()=>setPreview(null)}>Подробнее</Link></Dialog>}
   </>;
