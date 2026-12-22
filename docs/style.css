@@ -80,16 +80,13 @@ dialog::backdrop{background:#07150cb8}
  .site-footer__identity{flex-direction:column}
 }
 
-/* The olive palette uses Bootstrap's dark controls with its own surfaces. */
-[data-route-theme=olive]{--paper:#283021;--ink:#f1f3da;--muted:#c2cca7;--panel:#35412c;--line:#687454;--accent:#d5e596}
 @media(min-width:992px){
  .header .navbar{justify-content:flex-start}
  .header .theme-picker{margin-left:0}
 }
 .site-footer__layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr);align-items:start}
 .site-footer__identity{grid-column:1;grid-row:2}
-.site-footer__olive{grid-column:2;grid-row:1;justify-self:start}
-.site-footer__olive[aria-pressed=true]{background:var(--accent);color:#14251b}
+.site-footer__home{grid-column:2;grid-row:1;justify-self:start}
 .site-footer nav{grid-column:2;grid-row:2}
 .site-footer .theme-picker{margin:1rem 0 0}
 .site-footer__direct{grid-column:3;grid-row:2;display:grid;gap:.55rem;overflow-wrap:anywhere}
@@ -100,5 +97,5 @@ dialog::backdrop{background:#07150cb8}
 }
 @media(max-width:575px){
  .site-footer__layout{grid-template-columns:1fr}
- .site-footer__identity,.site-footer__olive,.site-footer nav,.site-footer__direct{grid-column:auto;grid-row:auto}
+ .site-footer__identity,.site-footer__home,.site-footer nav,.site-footer__direct{grid-column:auto;grid-row:auto}
 }

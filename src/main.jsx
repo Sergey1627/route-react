@@ -26,7 +26,8 @@ function App() {
   const [products,setProducts] = useState([]);
   const [loading,setLoading] = useState(true);
   const [failure,setFailure] = useState(false);
-  const [theme,setTheme] = useStored('theme','light');
+  const [storedTheme,setTheme] = useStored('theme','light');
+  const theme = storedTheme==='dark'?'dark':'light';
   const [favorites,setFavorites] = useStored('favorites',[]);
   const [compared,setCompared] = useStored('compared',[]);
   const [recent,setRecent] = useStored('recent',[]);
@@ -45,10 +46,7 @@ function App() {
       .catch(error=>{if(error.name!=='AbortError'){setFailure(true);setLoading(false);}});
     return ()=>controller.abort();
   },[]);
-  useEffect(()=>{
-    document.documentElement.dataset.bsTheme=theme==='light'?'light':'dark';
-    document.documentElement.dataset.routeTheme=theme;
-  },[theme]);
+  useEffect(()=>{document.documentElement.dataset.bsTheme=theme;},[theme]);
   useEffect(()=>{
     const onScroll=()=>setTop(window.scrollY>450);
     window.addEventListener('scroll',onScroll,{passive:true});
@@ -99,7 +97,7 @@ function App() {
     </main>
     <footer className="site-footer py-4">
       <div className="container site-footer__layout">
-        <button type="button" className="btn ghost site-footer__olive" aria-pressed={theme==='olive'} onClick={()=>setTheme('olive')}>Болотный</button>
+        <Link to="/" className="btn ghost site-footer__home">Главная</Link>
         <div className="site-footer__identity">
           <Brand className="footer-brand brand"/>
           <div className="site-footer__credits"><p>Еремеев Сергей Андреевич</p><p className="muted">© Все права защищены</p></div>
